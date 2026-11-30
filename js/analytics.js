@@ -1,23 +1,31 @@
-/* analytics.js — SKM first-party analytics beacon (v3, 30 Nov 2026)
+/* analytics.js — SKM first-party analytics beacon (v3.1, 30 Nov 2026)
  *
- * What changed from v2
- *   - Sends to the analytics worker (analytics-db), which enriches with country,
- *     region, city and colo from Cloudflare's edge. No IP is stored anywhere.
- *   - Session grouping via sessionStorage, not a cookie: same effect, no consent
- *     banner, cleared when the tab closes.
- *   - Timestamps carry the IST offset so the dashboard reads in local time.
- *   - Adds device, browser, OS, viewport, engaged time, scroll depth, section
- *     views and the search keyword.
- *   - Dual-writes a flat event to the legacy collector so nothing goes dark
- *     while analytics-db is being proven.
+ * WHAT CHANGED FROM v3
+ *   1. LEGACY WRITE IS NOW A FLAG (SEND_LEGACY). v3 always dual-wrote. Dropping
+ *      it outright would leave zero data anywhere until analytics-db has rows,
+ *      so it stays on until /summary proves the new path — then flip one boolean.
+ *   2. QUERY STRING CAPTURED, FILTERED. Campaign attribution needs ?utm_*.
+ *      We keep only a small allow-list of parameters and drop everything else,
+ *      because arbitrary query strings can carry email addresses, tokens or
+ *      search terms that would turn this into personal data.
  *
- * Privacy: no IP, no cookie, no precise location, no cross-site identifier.
- * The session id is random per tab and dies with the tab.
+ * PRIVACY (unchanged): no IP, no cookie, no precise location, no cross-site
+ * identifier. The session id is random per tab and dies with the tab.
+ *
+ * DO NOT add: a cookie, a fingerprint, an email, a phone number, or an
+ * unfiltered query string. If a change needs any of those, it needs an owner
+ * decision and a consent banner first.
  */
 (function () {
-  var BATCH  = 'https://skm-analytics.india-in.workers.dev/collect';
+  var BATCH = 'https://skm-analytics.india-in.workers.dev/collect';
+  var HOST = location.hostname;
   var LEGACY = 'https://digipincode.india-in.workers.dev/api/collect';
-  var HOST   = location.hostname;
+  // FLIP THIS TO false once https://skm-analytics.india-in.workers.dev/summary shows every site.
+  var SEND_LEGACY = true;
+
+  // Only these query parameters are ever recorded. Anything else is dropped.
+  var KEEP_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref', 'src'];
+
   try {
     if (!navigator.sendBeacon) return;
 
@@ -26,7 +34,6 @@
     var pageviews = [], events = [], areas = {};
 
     function istNow() {
-      // ISO string with the +05:30 offset, so nothing downstream has to guess.
       var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
       var off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-', a = Math.abs(off);
       return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' +
@@ -43,6 +50,18 @@
     }
 
     var SESSION = sid();
+
+    // Filtered query string — the whole point of keeping it is campaign attribution.
+    function cleanQuery() {
+      try {
+        var p = new URLSearchParams(location.search), out = [];
+        KEEP_PARAMS.forEach(function (k) {
+          var v = p.get(k);
+          if (v) out.push(k + '=' + encodeURIComponent(String(v).slice(0, 80)));
+        });
+        return out.length ? '?' + out.join('&') : '';
+      } catch (e) { return ''; }
+    }
 
     function device() {
       var w = window.innerWidth || 0;
@@ -78,7 +97,6 @@
       } catch (e) {}
     }, { passive: true });
 
-    // Section views: which blocks a reader actually reached, by heading text.
     if ('IntersectionObserver' in window) {
       try {
         var seen = new WeakSet();
@@ -96,9 +114,8 @@
 
     function flush() {
       if (sent) return; sent = true;
-      var dwell = Math.round((Date.now() - t0) / 1000);
       var engaged = Date.now() - pvStart;
-      var path = location.pathname;
+      var path = location.pathname + cleanQuery();
 
       pageviews.push({
         path: path,
@@ -132,28 +149,24 @@
         events: events
       });
 
-      // 1) analytics-db via the analytics worker (the real destination)
       try { navigator.sendBeacon(BATCH, new Blob([batch], { type: 'application/json' })); } catch (e) {}
 
-      // 2) legacy flat event, kept until analytics-db is proven
-      try {
-        navigator.sendBeacon(LEGACY, JSON.stringify({
-          host: HOST, path: path, ref: refHost(), event: 'view',
-          dwell: Math.min(3600, dwell), scroll: maxScroll
-        }));
-      } catch (e) {}
+      // Legacy flat event — ON until /summary shows every site, then flip to false.
+      // Dropping it before the new pipeline is proven leaves you with no data at all.
+      if (SEND_LEGACY) {
+        try {
+          navigator.sendBeacon(LEGACY, JSON.stringify({
+            host: HOST, path: path, ref: refHost(), event: 'view',
+            dwell: Math.min(3600, Math.round((Date.now() - t0) / 1000)), scroll: maxScroll
+          }));
+        } catch (e) {}
+      }
     }
 
-    // Keyword fuel: the term typed into a city or search box.
     function keyword(v) {
       v = String(v || '').trim().slice(0, 120);
       if (!v) return;
       events.push({ name: 'search', path: location.pathname, payload: { kw: v } });
-      try {
-        navigator.sendBeacon(LEGACY, JSON.stringify({
-          host: HOST, path: location.pathname, ref: '', event: 'search', kw: v, dwell: 0, scroll: maxScroll
-        }));
-      } catch (e) {}
     }
 
     document.addEventListener('click', function (e) {
