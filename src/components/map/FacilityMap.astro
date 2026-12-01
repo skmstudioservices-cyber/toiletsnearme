@@ -7,7 +7,9 @@ interface Props {
   cityName?: string;
   slug?: string;
   src?: string;
-  height?: 'sm' | 'lg';
+  height?: 'sm' | 'md' | 'lg' | 'xl';
+  placement?: 'hero' | 'inline' | 'full';
+  stickyDesktop?: boolean;
   showFilters?: boolean;
   showList?: boolean;
   id?: string;
@@ -19,6 +21,8 @@ const {
   slug = '',
   src,
   height = 'lg',
+  placement = 'inline',
+  stickyDesktop = false,
   showFilters = true,
   showList = true,
   id = 'facility-map',
@@ -46,7 +50,11 @@ const filters = [
 ];
 ---
 <div
-  class="facility-map"
+  class:list={[
+    "facility-map",
+    `place-${placement}`,
+    stickyDesktop && "sticky-desktop",
+  ]}
   data-facility-map
   id={id}
   data-map-city={cityName}

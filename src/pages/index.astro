@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CityCard from '../components/cards/CityCard.astro';
 import FeatureCard from '../components/cards/FeatureCard.astro';
 import FacilityMap from '../components/map/FacilityMap.astro';
+import MapSchema from '../components/map/MapSchema.astro';
 import { getAllCities } from '../lib/cities';
 
 const cities = getAllCities();
@@ -39,6 +40,20 @@ const jsonld = [
         acceptedAnswer: { '@type': 'Answer', text: 'Charges, staffing and facilities vary by location and operator. Check the displayed tariff and condition of the facility when you arrive.' } },
       { '@type': 'Question', name: 'Where can I find a washroom for ladies near me?',
         acceptedAnswer: { '@type': 'Answer', text: 'Use the women\'s section filter. Many community toilets have separate Mahila sections with female attendants, and malls, metro stations and hospitals almost always do.' } },
+      { '@type': 'Question', name: 'How many public toilets are mapped on this site?',
+        acceptedAnswer: { '@type': 'Answer', text: '8,178 facilities across 136 Indian cities, all from OpenStreetMap and refreshed from the source data.' } },
+      { '@type': 'Question', name: 'Are the public toilets clean?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Cleanliness is not recorded in the map data, so this site cannot rate or guarantee it. Condition depends on the operator, the time of day and staffing. Pay-and-use complexes are usually attended and cleaned more often than unattended municipal blocks.' } },
+      { '@type': 'Question', name: 'Is soap and water available at these toilets?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Soap, running water and hand-drying are not recorded in the source data and are not part of the map filters. Many public toilets have a working tap but no soap, so carry sanitiser if handwashing matters to you.' } },
+      { '@type': 'Question', name: 'Do I need to bring my own tissue or water?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Yes, assume so. Tissue, toilet paper and a washing lota are rarely recorded in map data and are frequently missing at public facilities, especially on highways and at night.' } },
+      { '@type': 'Question', name: 'Is there a baby changing facility?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Use the Baby changing filter to show facilities whose source data records that tag. Coverage is thin, so most parents will not find one nearby; malls and large hospitals are the most likely places.' } },
+      { '@type': 'Question', name: 'Are women\'s toilets attended?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Attendants are not recorded in the map data. Many community and pay-and-use toilets do have separate women\'s sections with a female attendant, and malls, metro stations and hospitals usually do, but this varies by venue.' } },
+      { '@type': 'Question', name: 'Are these toilets safe to use at night?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Safety is not recorded and cannot be guaranteed. After dark, petrol pumps, hospitals and staffed malls are the most reliable options; standalone municipal blocks may be locked, unlit or unattended. Filter for 24 hours and still verify access on arrival.' } },
     ],
   },
   {
@@ -96,8 +111,18 @@ const jsonld = [
         <FacilityMap
           label="public toilets across India"
           src="/data/all-points.json"
-          height="sm"
+          height="md"
+          placement="hero"
+          stickyDesktop={true}
           id="india-map"
+        />
+        <MapSchema
+          url={site + '/'}
+          label="Public toilets and washrooms across India"
+          facilityCount={total}
+          cityCount={cities.length}
+          cityName="India"
+          site={site}
         />
       </div>
 
@@ -200,6 +225,18 @@ const jsonld = [
         <p>Use the women's-section filter to find records tagged with that feature. Availability, staffing and access vary by venue, so confirm the current arrangement with the operator.</p></details>
       <details class="card"><summary>How many public toilets are mapped on this site?</summary>
         <p>{total.toLocaleString('en-IN')} facilities across {cities.length} Indian cities, all from OpenStreetMap and refreshed from the source data.</p></details>
+      <details class="card"><summary>Are the public toilets clean?</summary>
+        <p>Cleanliness is not recorded in the map data, so this site cannot rate or guarantee it. Condition depends on the operator, the time of day and staffing. Pay-and-use complexes are usually attended and cleaned more often than unattended municipal blocks — inspect the facility before you rely on it.</p></details>
+      <details class="card"><summary>Is soap and water available at these toilets?</summary>
+        <p>Soap, running water and hand-drying are not recorded in the source data, and they are not part of the map filters. Many public toilets have a working tap but no soap. Carry a small sanitiser if handwashing matters to you, and check before you commit.</p></details>
+      <details class="card"><summary>Do I need to bring my own tissue or water?</summary>
+        <p>Yes, assume so. Tissue, toilet paper and a washing lota are rarely recorded in map data and are frequently missing at public facilities. Carry your own where possible, especially on highways and at night.</p></details>
+      <details class="card"><summary>Is there a baby changing facility?</summary>
+        <p>Use the "Baby changing" filter to show facilities whose source data records that tag. Coverage is thin: only a small share of Indian public toilets carry it, so most parents will not find one nearby. Malls and large hospitals are the most likely places.</p></details>
+      <details class="card"><summary>Are women's toilets attended?</summary>
+        <p>Attendants are not recorded in the map data. Many community and pay-and-use toilets do have separate women's sections with a female attendant, and malls, metro stations and hospitals usually do — but this varies by venue, so confirm on arrival.</p></details>
+      <details class="card"><summary>Are these toilets safe to use at night?</summary>
+        <p>Safety is not recorded and cannot be guaranteed. Where you have a choice after dark, petrol pumps, hospitals and staffed malls are the most reliable options; standalone municipal blocks may be locked, unlit or unattended. Filter for "24 hours" and still verify access on arrival.</p></details>
     </div>
   </section>
 

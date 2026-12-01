@@ -1,0 +1,62 @@
+---
+// Structured data for the map itself.
+// schema.org has a Map type (a CreativeWork) plus Place.hasMap and a Dataset
+// for the source data. Emitting all three tells search and AI engines what the
+// map is, what it covers and where the data comes from — without claiming a
+// live status feed, which this directory is not.
+interface Props {
+  url: string;
+  label: string;
+  facilityCount?: number;
+  cityCount?: number;
+  cityName?: string;
+  lat?: number;
+  lon?: number;
+  site?: string;
+}
+const {
+  url,
+  label,
+  facilityCount,
+  cityCount,
+  cityName = 'India',
+  lat = 22.3511148,
+  lon = 78.6677428,
+  site = 'https://toiletsnearme.pages.dev',
+} = Astro.props;
+
+const graph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Map',
+    '@id': url + '#map',
+    name: label,
+    description: facilityCount
+      ? `Interactive map of ${facilityCount.toLocaleString('en-IN')} mapped public toilets and washrooms across ${cityCount ? cityCount.toLocaleString('en-IN') + ' Indian cities' : cityName}.`
+      : `Interactive map of public toilets and washrooms in ${cityName}.`,
+    url,
+    mapType: 'https://schema.org/VenueMap',
+    inLanguage: 'en-IN',
+    isAccessibleForFree: true,
+    spatialCoverage: { '@type': 'Country', name: 'India' },
+    about: { '@type': 'Place', name: cityName, geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon } },
+    isBasedOn: {
+      '@type': 'Dataset',
+      name: 'OpenStreetMap',
+      url: 'https://www.openstreetmap.org/',
+      license: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    },
+    provider: { '@type': 'Organization', name: 'Toilets Near Me', url: site + '/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Place',
+    name: cityName,
+    url,
+    geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon },
+    hasMap: url,
+    containedInPlace: { '@type': 'Country', name: 'India' },
+  },
+];
+---
+{graph.map((block) => (<script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />))}

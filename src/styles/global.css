@@ -133,6 +133,16 @@ img { max-width: 100%; height: auto; }
 }
 .map-lg [data-map] { height: clamp(340px, 52vh, 520px); }
 .map-sm [data-map] { height: clamp(260px, 38vh, 340px); }
+.map-md [data-map] { height: clamp(300px, 44vh, 420px); }
+.map-xl [data-map] { height: clamp(420px, 62vh, 640px); }
+
+/* Placement: the map is sized by the component, not by the page it sits in. */
+.place-hero { margin-top: 8px; }
+.place-inline .map-shell { margin-top: 4px; }
+.place-full .map-shell { margin-inline: calc(var(--gutter, 16px) * -1); }
+@media (min-width: 900px) {
+  .place-hero.sticky-desktop .map-shell { position: sticky; top: 16px; }
+}
 
 .map-legend {
   display: flex;
