@@ -61,7 +61,7 @@ jobs:
 
       - name: PWA assets
         run: |
-          for u in /manifest.webmanifest /sw.js /favicon.svg /robots.txt; do
+          for u in /manifest.webmanifest /sw.js /favicon.svg /robots.txt /js/facility-facts.js /js/visit-intent.js; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://toiletsnearme.pages.dev$u")
             echo "$u -> $code"; [ "$code" = "200" ] || exit 1
           done
