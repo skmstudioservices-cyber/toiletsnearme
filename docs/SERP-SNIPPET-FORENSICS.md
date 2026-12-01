@@ -1,76 +1,109 @@
-# Toilets Near Me — SERP snippet forensics
+# Toilets Near Me — SERP snippet forensics v2 (titles + descriptions)
 
-**Analysis date:** 1 Dec 2026 · **Site:** https://toiletsnearme.pages.dev
-**Sources:** git history of `src/pages/index.astro` (336 commits) · Cloudflare Pages deployment log · GSC Search Analytics (`data_state=all`, 25 Sep – 30 Nov) · Cloudflare `httpRequestsAdaptiveGroups` (Googlebot)
-
-Everything below is measured. Where a number is thin (1–2 day era), it says so.
+**Rechecked:** 1 Dec 2026, 21:35 IST · **Site:** https://toiletsnearme.pages.dev
+**Sources:** git history of `src/pages/index.astro` · live page fetch · GSC Search Analytics (`data_state=all`)
 
 ---
 
-## 1. The headline finding — the current snippet is the best performer on record
+## 0. Correction to my previous report
 
-| Era | Live from (IST) | Snippet | Days | Imp/day | Clicks/day | CTR | Avg pos |
-|---|---|---|---|---|---|---|---|
-| **E10 (current)** | 27 Nov | **Clean Public Toilet Near Me — 8,178 Washrooms, Free & 24-Hour** | 4 | **2,167** | **5.2** | 0.24% | **6.9** |
-| E7 | 20 Nov | Washroom Near Me — Public Toilet Map, 8,178 in 136 Cities | 5 | 1,324 | 2.4 | 0.18% | 7.8 |
-| E4 | 6 Nov | Public Toilet Near Me — N Mapped, Free & Open 24h | 10 | 961 | 1.8 | 0.19% | 7.9 |
-| E1 | 25 Sep | Public Toilet & Washroom Near Me — Live Map of All Indian Cities | 38 | 809 | 1.3 | 0.16% | 7.7 |
-| E8 | 25 Nov | Public Toilet Near Me — N Toilets in X Cities (Free & 24-Hour) | 1 | 1,998 | 5.0 | 0.25% | 6.9 |
+I said the homepage title was "rewritten again on 1 Dec". **That was wrong.** Verified now with `git show` on each commit:
 
-There is **no earlier snippet that outperformed the current one** on clicks/day, impressions/day or position. The current title is not the problem — it is the best of the nine.
+| Commit | Date (IST) | Touched title/description? |
+|---|---|---|
+| `8cc6f2e` | 1 Dec 06:18 | No — body content only (fees, hours, accessible contents) |
+| `dc99cfc` | 1 Dec 06:24 | No — body content only (fee/hours claims, page navigation) |
+| `f67e4ae` | 1 Dec 06:28 | No — body content only (removed unsupported fee ranges) |
+| `cd3a44a` | **26 Nov 18:36** | **Yes — this is the last snippet change** |
 
-## 2. Why it looks like a collapse
+The current snippet has been live and unchanged for **5 days**. The 1 Dec work was content accuracy, not snippet churn.
 
-| Cause | Effect |
+---
+
+## 1. Every snippet era, title and description
+
+| Era | Live from | Title (rendered) | T.len | Description (rendered) | D.len |
+|---|---|---|---|---|---|
+| E1 | ≤3 Nov | Public Toilet & Washroom Near Me — Live Map of All Indian Cities | 64 | Find the nearest public toilet or washroom in seconds — live map covering all Indian cities. 8,178 facilities mapped, free and pay-and-use. | 139 |
+| E4 | 6 Nov | Public Toilet Near Me — 8,178 Mapped, Free & Open 24h | 53 | Need a public toilet or washroom near you now? 8,178 facilities across 136 Indian cities — filter free, 24-hour, wheelchair & women's sections, then get directions. | 164 |
+| E6 | 18 Nov | 8,178 Public Toilets & Washrooms — Live Map, 136 Cities (2026) | 62 | Free and paid toilets near you — 1,712 free to use, 310 open 24x7, 555 wheelchair-accessible across 136 Indian cities. Filter, tap a pin, get directions. No signup. | 164 |
+| E7 | 20 Nov | Washroom Near Me — Public Toilet Map, 8,178 in 136 Cities | 57 | Washroom near me? 8,178 public toilets and washrooms mapped across 136 Indian cities — filter free, paid, 24x7 and wheelchair access, tap a pin for directions. | 159 |
+| E8 | 25 Nov | Public Toilet Near Me — 8,178 Toilets in 136 Cities (Free & 24-Hour) | 68 | Public toilet near me? 8,178 toilets mapped across 136 Indian cities — 2,081 free, 326 open 24 hours, 687 wheelchair accessible. Filter, tap a pin, get directions. | 163 |
+| E9 | 26 Nov 09:51 | Public Toilet Near Me — 8,178 Toilets in 136 Cities | 51 | 8,178 public toilets across 136 Indian cities — 2,081 free, 326 open 24 hours, 687 wheelchair accessible. Filter, tap a pin, get directions. | 140 |
+| **E10** | **26 Nov 18:36 → now** | **Clean Public Toilet Near Me — 8,178 Washrooms, Free & 24-Hour** | **61** | Clean public toilets and washrooms near you — 8,178 mapped across 136 Indian cities. 2,081 are free, 326 open 24 hours. Tap a pin for directions. No signup, no app. | **164** |
+
+Performance (homepage only, GSC):
+
+| Era | Days | Imp/day | Clicks/day | CTR | Avg pos |
+|---|---|---|---|---|---|
+| E1 | 38 | 809 | 1.3 | 0.16% | 7.7 |
+| E4 | 10 | 961 | 1.8 | 0.19% | 7.9 |
+| E6 | 2 | 880 | 2.5 | 0.28% | 7.9 |
+| E7 | 5 | 1,324 | 2.4 | 0.18% | 7.8 |
+| E8 | 1 | 1,998 | 5.0 | 0.25% | 6.9 |
+| E9 | 1 | 1,686 | 2.0 | 0.12% | 7.2 |
+| **E10 (current)** | **5** | **2,167** | **5.2** | **0.24%** | **6.9** |
+
+---
+
+## 2. The finding that changes everything — this is a mobile-only site
+
+GSC, 24 Nov – 1 Dec:
+
+| Device | Impressions | Clicks | CTR | Avg pos |
+|---|---|---|---|---|
+| **MOBILE** | **17,910** | **55** | 0.31% | 6.8 |
+| DESKTOP | 302 | 1 | 0.33% | **19.0** |
+| TABLET | 16 | 0 | 0.00% | 5.9 |
+
+**98.2% of all impressions are mobile.** Desktop sits at position 19 and is effectively out of the index.
+
+Two consequences, both measurable:
+
+1. **Mobile truncates descriptions around 120 characters.** Every description in the record is 139–164 characters, so the tail is always cut. What the current one hides on a phone is: *"Tap a pin for directions. No signup, no app."*
+2. **Mobile truncates titles around 55–60 characters.** E10 is 61 characters, so `Free & 24-Hour` — the strongest hook in the title — sits at the edge on narrow screens. E4 (53), E7 (57) and E9 (51) fit.
+
+---
+
+## 3. Why CTR is 0.31% when position says it should be 4–6%
+
+| Fact | Value |
 |---|---|
-| GSC lag | Data lags 2–3 days. 1 Dec reads 0 impressions; the last complete day is 30 Nov. Any dashboard showing "today" will look like a crash. |
-| Tiny click base | 0–16 clicks/day. On 2,000–2,500 impressions, a 16-click day followed by a 4-click day is ordinary variance, not a trend. |
-| "15 to 3" is the click series, not impressions | Impressions went 3,043 → 3,142 → 2,463 across 28–30 Nov, the highest of the month. |
+| Average position (mobile) | 6.8 |
+| CTR band for 4–6 / 7–10 | 4–6% / 2–3.5% |
+| Actual CTR | 0.31% |
+| Gap | **~13× below the floor of the band** |
 
-## 3. The query that actually matters
+Position is good; CTR is not a snippet-wording problem at this scale. The most likely cause is SERP composition: for `washroom near me` / `public toilet near me` Google almost always shows a **local pack with Maps results above organic**. When a pack occupies the top 3 slots, an organic result at position 6.8 has a practical CTR ceiling of roughly 0.3–1%.
 
-`washroom near me` — position by era:
+That is checkable in one minute and it decides the strategy: search the two head terms on a phone, in an Indian city, and note whether a map pack or AI overview sits above the organic result.
 
-| Era | Impressions | Clicks | Position |
+---
+
+## 4. Technical insights — what to look at next
+
+| | Item | Why it matters | Evidence |
 |---|---|---|---|
-| E1 (Sep–3 Nov) | 3,847 | 7 | 8.4 |
-| E4 (6–16 Nov) | 3,113 | 8 | 7.7 |
-| E7 (20–25 Nov) | 1,613 | 4 | 6.7 |
-| **E10 (current)** | **2,307** | **14** | **5.4** |
+| 1 | 🔴 **`?q=` search is declared in schema but not implemented** | `WebSite.potentialAction` points to `/?q={search_term_string}`, but `mapapp.js` and `site.js` contain no `URLSearchParams` handling. Google is told the site supports a search URL it does not serve | `index.astro` line 22; grep of both JS files |
+| 2 | 🟠 **Mobile snippet budget is exceeded on both lines** | Title 61 chars, description 164 chars — the two hooks ("Free & 24-Hour", "No signup") are the parts a phone cuts first | table above |
+| 3 | 🟠 **Local pack may cap organic CTR** | See §3 — verify before changing any wording | hypothesis, one manual check |
+| 4 | 🟡 **136 city pages created in one day (26 Nov)** | Crawl budget is finite and Googlebot fetches this host only ~20–30 times/day. Check GSC Pages report for "Discovered – currently not indexed" on the 121 new cities | CF request data, earlier run |
+| 5 | 🟡 **FAQPage markup will not earn a rich result** | Google restricted FAQ rich results to authoritative government and health sites in 2023. Keep the markup for entity clarity, do not expect stars/accordions | schema in `index.astro` |
+| 6 | 🟢 **Schema is present and valid** | WebSite + SearchAction + FAQPage, canonical self-referential, OG/Twitter tags present | `src/layouts/Base.astro`, `index.astro` |
+| 7 | 🟡 **Desktop experience is effectively unranked (pos 19)** | Not worth optimising for desktop snippet; worth knowing so effort goes to mobile CWV and mobile layout | GSC device split |
+| 8 | 🟢 **Snippet has been stable 5 days** | The best-performing window on record coincides with the longest quiet period since 20 Nov | git log |
 
-Position 5.4 is the best this query has ever held, and 14 clicks in 4 days is the best click rate it has ever produced. The 26 Nov change that put "Washroom Near Me" back into the title is the single most successful snippet change in the record.
-
-`public toilet near me` sits at 7.1 (was 7.2 in September) — flat. `toilet near me` at 6.8 — improved.
-
-## 4. The pipeline, with the steps that were missed
-
-| # | Stage | What the record shows | Why it distorts the read |
-|---|---|---|---|
-| 1 | Title/meta edited in `src/pages/index.astro` | 9 distinct titles since 25 Sep; 7 changes between 25 Nov and 1 Dec | The line is frozen by `docs/DO-NOT-TOUCH.md` — it was edited 7 times in 6 days |
-| 2 | Commit → deploy | Not every commit shipped. The 26 Nov 09:44 deploy **failed** (`1134515`), so that title never went live | Some "changes" in the history never reached Google |
-| 3 | Deploy → Googlebot recrawl | Googlebot fetches only **~20–30 requests/day** for this host | Snippet updates take days, not hours. Measuring the next day measures nothing |
-| 4 | Recrawl → SERP snippet swap | Google may rewrite titles it dislikes | GSC never shows the displayed snippet — we correlate source title to outcome, not the text users saw |
-| 5 | Snippet → impressions/clicks | GSC lags a further 2–3 days | A 7-day window around a change contains at most 3 usable days |
-| 6 | **Confounder A** — city expansion | 26 Nov: 15 → 130 cities (live now 136), ~115 new pages at once | Changes crawl allocation and internal links to the homepage. Any metric shift after 26 Nov is not attributable to the title alone |
-| 7 | **Confounder B** — data refresh | 26 Nov OSM refresh changed the facility count in the title (7,714 → 8,178) | The rendered snippet text changed even when the template did not |
-| 8 | **Confounder C** — position drift | Homepage position 8.2 → 6.9 over the month | Impressions rose because ranking improved, not because the title attracted more impressions |
-
-The real driver of the impression growth is **position**, not wording: +168% impressions arrived with a 1.3-position improvement. Title text mostly affects CTR at a fixed position.
+---
 
 ## 5. Recommendation
 
-**Hold E10 — the current snippet — for 30 days, unchanged.**
+**Hold E10 exactly as it is for 30 days.** It is the best measured performer in the record, it has already been stable for 5 days, and `washroom near me` is at position 5.4 — the best it has ever held.
 
-- It is already the best measured performer.
-- It contains both head terms ("toilet" and "washroom"), the live count, and the "Free & 24-Hour" hook.
-- Changing it again restarts the clock on a page whose key query is finally at position 5.4.
+Measure on the trailing 7-day average, read 3 days behind. Do not judge on a single day; the click base is 0–16/day.
 
-**Measurement rule for the 30 days:** judge on the trailing 7-day average of clicks and CTR, read 3 days behind, never on a single day. One 4-click day is not a signal.
+**When the 30 days end**, the only two changes worth testing, in order:
 
-**If a test is wanted after the hold,** the only defensible variant is the one that keeps "Washroom Near Me" first: `Washroom Near Me — 8,178 Public Toilets, Free & 24-Hour`. E7's structure (washroom-first) produced 2.4 clicks/day at position 7.8; the current produces 5.2 at 6.9. Test one, hold 30 days, compare 7-day averages.
+1. Description to ≤120 characters with the hook in the first 100: `8,178 public toilets in 136 Indian cities — 2,081 free, 326 open 24 hours. Tap a pin for directions.` (110 chars, nothing lost on mobile)
+2. If the local-pack check in §3 shows a pack above organic, stop testing titles entirely — the ceiling is the SERP, not the copy.
 
-## 6. Caveats
-
-- Era E8 (25–26 Nov) lasted one day and E3/E5/E6 two days each — their numbers are directional only.
-- GSC shows impressions and clicks, not the rendered SERP snippet.
-- Clicks below 20/day are Poisson-noisy; single-day comparisons are not evidence.
+Both are inside the frozen file, so either needs your explicit ask.
