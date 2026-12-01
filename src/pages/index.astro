@@ -110,6 +110,20 @@ const jsonld = [
     </div>
   </section>
 
+  <nav class="wrap section" aria-label="On this page">
+    <div class="prose-block">
+      <h2>On this page</h2>
+      <ul class="link-grid">
+        <li><a href="#city-directory">Browse city maps</a></li>
+        <li><a href="#finding-toilet">How to find a toilet</a></li>
+        <li><a href="#popular-searches">Practical search guides</a></li>
+        <li><a href="#toilet-faq">Common questions</a></li>
+        <li><a href="#finding-steps">How the map works</a></li>
+        <li><a href="#facility-types">Facility data and filters</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <section id="cities" class="wrap section">
     <div class="section-head">
       <div>
@@ -171,19 +185,19 @@ const jsonld = [
     <h2 id="toilet-faq">Public toilets in India — frequently asked questions</h2>
     <div class="faq">
       <details class="card"><summary>How do I find a public toilet near me right now?</summary>
-        <p>Open the map above, or filter by "Free" and "24 hours" if it is late. Petrol pumps, metro stations and malls are the most dependable fallbacks.</p></details>
+        <p>Use the map and filters to discover facilities recorded as free or open 24 hours. These are directory tags, not a live status feed. Confirm the entrance and current access with the venue or managing authority before travelling, especially at night.</p></details>
       <details class="card"><summary>Are public toilets in India free?</summary>
-        <p>Many are. Municipal community toilets, mall restrooms, hospital lobbies and petrol pumps are usually free. Pay-and-use complexes charge ₹5–₹10 and are attended.</p></details>
+        <p>Fees vary by city, operator and facility. Some toilets are free while pay-and-use facilities charge a posted fee. Check the displayed tariff or ask the attendant; this directory does not guarantee the cost.</p></details>
       <details class="card"><summary>Where can I find a washroom near me at night?</summary>
-        <p>Petrol pumps and hospitals stay open overnight; most standalone public toilets close in the evening. Filter the map by "24 hours" to see what is tagged as open around the clock.</p></details>
+        <p>Do not assume a listed toilet is open overnight. Filter for facilities tagged as open 24 hours, then verify current access with the venue or managing authority before setting out.</p></details>
       <details class="card"><summary>Are there wheelchair-accessible toilets near me?</summary>
         <p>Yes, where they are tagged. Use the "Wheelchair" filter — 555 facilities across the network are recorded as wheelchair-accessible.</p></details>
       <details class="card"><summary>Is there a free public toilet near me?</summary>
-        <p>Yes. Free community and municipal toilets, mall restrooms, metro stations, hospital lobbies and petrol pumps are all mapped here. Use the "Free" filter to see only no-cost facilities.</p></details>
+        <p>Use the "Free" filter to show facilities whose source data records no fee. Some records do not include fee information, so check local signs or ask the operator when cost matters.</p></details>
       <details class="card"><summary>How much does a Sulabh toilet cost?</summary>
-        <p>Sulabh and other pay-and-use complexes typically charge about ₹5–₹10 per use and are attended — which is why they are usually cleaner than a free municipal toilet.</p></details>
+        <p>Charges, staffing and facility conditions vary by location and operator. Check the displayed tariff and inspect the facility when you arrive; a directory label is not a cleanliness guarantee.</p></details>
       <details class="card"><summary>Where can I find a washroom for ladies near me?</summary>
-        <p>Use the women's section filter. Many community toilets have separate Mahila sections with female attendants, and malls, metro stations and hospitals almost always do.</p></details>
+        <p>Use the women's-section filter to find records tagged with that feature. Availability, staffing and access vary by venue, so confirm the current arrangement with the operator.</p></details>
       <details class="card"><summary>How many public toilets are mapped on this site?</summary>
         <p>{total.toLocaleString('en-IN')} facilities across {cities.length} Indian cities, all from OpenStreetMap and refreshed from the source data.</p></details>
     </div>
@@ -217,9 +231,9 @@ const jsonld = [
         </p>
       </div>
       <ul class="info-list">
-        <li><strong>Free</strong> — community and municipal toilets</li>
-        <li><strong>Paid</strong> — attended pay-and-use complexes</li>
-        <li><strong>24 hours</strong> — mostly petrol pumps and hospitals</li>
+        <li><strong>Free</strong> — facilities tagged as no-fee in source data; verify posted charges</li>
+        <li><strong>Paid</strong> — facilities with a recorded or displayed fee</li>
+        <li><strong>24 hours</strong> — facilities with recorded opening-hours tags; verify before visiting</li>
         <li><strong>Accessible</strong> — tagged wheelchair access</li>
       </ul>
     </div>
