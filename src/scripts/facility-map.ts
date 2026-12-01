@@ -76,8 +76,10 @@ function popupHtml(f: Facility, cityName: string, slug: string): string {
   const rows = tagsOf(f).map((t) => `<span>${esc(t)}</span>`).join('');
   const op = f.operator ? `<div class="popup-op">${esc(f.operator)}</div>` : '';
   const desc = f.description ? `<div class="popup-desc">${esc(f.description)}</div>` : '';
+  const factsKey = `${slug}:${f.lat.toFixed(5)},${f.lon.toFixed(5)}`;
   return `<div class="popup-card"><strong>${esc(title)}</strong>${op}${desc}
     ${rows ? `<div class="popup-tags">${rows}</div>` : ''}
+    <div class="popup-facts" data-facts="${esc(factsKey)}" data-city="${esc(slug)}"></div>
     <button type="button" class="popup-link" data-route-to="${f.lat},${f.lon}">Distance from me</button><span class="popup-dist" data-route-out></span>
     <a class="popup-link" href="/${slug}/">More toilets in ${esc(cityName)} →</a></div>`;
 }
