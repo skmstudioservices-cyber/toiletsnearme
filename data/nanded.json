@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[77.305417,19.165808]},"properties":{"access":"yes","wheelchair":"limited"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.305864,19.168349]},"properties":{"access":"yes","changing_table":"no","female":"yes","male":"yes","wheelchair":"yes"}}]}
