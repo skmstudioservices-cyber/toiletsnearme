@@ -15,8 +15,8 @@
     "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
-    "astro": "7.4.13",
-    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.14",
+    "@astrojs/sitemap": "3.7.7",
     "tailwindcss": "4.3.5",
     "@tailwindcss/vite": "4.3.5",
     "leaflet": "1.9.4"
