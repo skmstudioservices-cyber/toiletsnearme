@@ -53,6 +53,68 @@ jobs:
           sys.exit(1 if fails else 0)
           PY
 
+      # Checklist 7.3 (10 Dec 2026): Ahrefs flagged 43 meta descriptions under
+      # 100 characters. This step is the standing gate that keeps them fixed.
+      # The Pages build runs on this same push, so it re-checks until the new
+      # build is live (max 10 min) instead of failing on the previous build.
+      - name: Meta description floor — every page 100+ characters
+        run: |
+          python3 - <<'PY'
+          import re, sys, time, urllib.request, xml.etree.ElementTree as ET
+          BASE = "https://toiletsnearme.pages.dev"
+          UA = {"User-Agent": "Mozilla/5.0 (compatible; SKMTest/1.0)"}
+          NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
+          FLOOR = 100
+
+          def get(u):
+              for _ in range(3):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30)
+                      return r.status, r.read().decode("utf-8", "ignore")
+                  except Exception:
+                      time.sleep(2)
+              return 0, ""
+
+          def sitemap_urls():
+              _, sm = get(BASE + "/sitemap.xml")
+              if not sm:
+                  return []
+              root = ET.fromstring(sm)
+              locs = [e.text for e in root.findall(".//" + NS)]
+              if root.tag.endswith("sitemapindex"):
+                  out = []
+                  for child in locs:
+                      _, body = get(child)
+                      if body:
+                          out += [e.text for e in ET.fromstring(body).findall(".//" + NS)]
+                  return out
+              return locs
+
+          urls = sitemap_urls()
+          print(f"sitemap urls: {len(urls)}")
+          deadline = time.time() + 600
+          short = []
+          while True:
+              short = []
+              for u in urls:
+                  st, html = get(u)
+                  if st != 200:
+                      short.append((u, f"status {st}"))
+                      continue
+                  m = re.search(r'<meta name="description" content="([^"]*)"', html)
+                  if not m:
+                      short.append((u, "no meta description"))
+                  elif len(m.group(1)) < FLOOR:
+                      short.append((u, f"{len(m.group(1))} chars"))
+              print(f"pass: {len(short)} short of {len(urls)} (floor {FLOOR})")
+              if not short or time.time() > deadline:
+                  break
+              time.sleep(30)
+          for u, why in short[:25]:
+              print("  SHORT", u, why)
+          sys.exit(1 if short else 0)
+          PY
+
       - name: robots.txt + sitemap validity
         run: python3 scripts/validate-robots-sitemap.py https://toiletsnearme.pages.dev
 

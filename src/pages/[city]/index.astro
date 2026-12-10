@@ -39,7 +39,33 @@ const VARIANTS = {
 
 const v = VARIANTS[variant as keyof typeof VARIANTS];
 const title = v.title;
-const description = v.description;
+
+// ── Meta description floor (checklist 7.3, 10 Dec 2026) ─────────────────────
+// Ahrefs flags any meta description under 100 characters. The A pattern lands
+// at 92–99 characters on cities with small facility counts, so a short
+// description gets ONE extra sentence built from that city's own tagged data.
+// Pages that already clear the floor keep their exact wording — no needless
+// churn on snippets Google has already settled on.
+const MIN_DESCRIPTION = 100;
+const description = (() => {
+  if (v.description.length >= MIN_DESCRIPTION) return v.description;
+  const facts: [number, string][] = [
+    [city.wheelchair, `${city.wheelchair.toLocaleString('en-IN')} are wheelchair-accessible.`],
+    [city.women, `${city.women.toLocaleString('en-IN')} have a women's section.`],
+    [city.named, `${city.named.toLocaleString('en-IN')} are named facilities.`],
+    [city.baby, `${city.baby.toLocaleString('en-IN')} have baby-changing.`],
+    [city.customers, `${city.customers.toLocaleString('en-IN')} are for customers only.`],
+  ];
+  let out = v.description;
+  for (const [n, sentence] of facts) {
+    if (out.length >= MIN_DESCRIPTION) break;
+    if (n > 0) out += ` ${sentence}`;
+  }
+  if (out.length < MIN_DESCRIPTION) {
+    out += ' Filter by free, 24-hour or wheelchair access on the map.';
+  }
+  return out;
+})();
 
 const jsonld = [
   {
