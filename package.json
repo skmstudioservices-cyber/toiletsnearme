@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "astro": "7.4.14",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "tailwindcss": "4.3.5",
     "@tailwindcss/vite": "4.3.5",
     "leaflet": "1.9.4"
