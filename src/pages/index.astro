@@ -33,7 +33,7 @@ const jsonld = [
       { '@type': 'Question', name: 'Where can I find a washroom near me at night?',
         acceptedAnswer: { '@type': 'Answer', text: 'Do not assume a listed toilet is open overnight. Check the recorded 24-hour information and verify access with the facility or managing authority before setting out.' } },
       { '@type': 'Question', name: 'Are there wheelchair-accessible toilets near me?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes, where they are tagged. Use the Wheelchair filter; 555 facilities across the network are recorded as wheelchair-accessible.' } },
+        acceptedAnswer: { '@type': 'Answer', text: `Yes, where they are tagged. Use the Wheelchair filter; ${accessible.toLocaleString('en-IN')} facilities across the network are recorded as wheelchair-accessible.` } },
       { '@type': 'Question', name: 'Is there a free public toilet near me?',
         acceptedAnswer: { '@type': 'Answer', text: 'Use the Free filter to show facilities whose source data records no fee. Some listings may not include fee information, so check local signs or ask the operator.' } },
       { '@type': 'Question', name: 'How much does a Sulabh toilet cost?',
@@ -216,7 +216,7 @@ const jsonld = [
       <details class="card"><summary>Where can I find a washroom near me at night?</summary>
         <p>Do not assume a listed toilet is open overnight. Filter for facilities tagged as open 24 hours, then verify current access with the venue or managing authority before setting out.</p></details>
       <details class="card"><summary>Are there wheelchair-accessible toilets near me?</summary>
-        <p>Yes, where they are tagged. Use the "Wheelchair" filter — 555 facilities across the network are recorded as wheelchair-accessible.</p></details>
+        <p>Yes, where they are tagged. Use the "Wheelchair" filter — {accessible.toLocaleString('en-IN')} facilities across the network are recorded as wheelchair-accessible.</p></details>
       <details class="card"><summary>Is there a free public toilet near me?</summary>
         <p>Use the "Free" filter to show facilities whose source data records no fee. Some records do not include fee information, so check local signs or ask the operator when cost matters.</p></details>
       <details class="card"><summary>How much does a Sulabh toilet cost?</summary>
