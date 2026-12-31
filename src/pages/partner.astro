@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+const site = 'https://toiletsnearme.pages.dev';
+---
+<Base
+  title="Add or correct a public toilet — Toilets Near Me"
+  description="Know a public toilet that is missing from the map, or one that has changed? Send it in — it is reviewed and added to the live map."
+  canonical={site + '/partner/'}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Add or correct a public toilet', url: site + '/partner/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Add a toilet</span></nav>
+      <h1>Add or correct a public toilet</h1>
+      <p class="lead">Know a toilet that is missing from the map, or one that has changed? Send it in. Every report is reviewed before it goes live.</p>
+    </div>
+  </section>
+
+  <section class="wrap prose">
+    <h2>Why it matters</h2>
+    <p>A mapped toilet that is closed, paid or demolished is worse than no pin at all. Accurate public information is the whole point of this site — and most of it comes from people who were actually there.</p>
+
+    <h2>What to send</h2>
+    <ul>
+      <li>City and area (e.g. "Connaught Place, Delhi")</li>
+      <li>What it is — public toilet, washroom, Sulabh, mall, petrol pump</li>
+      <li>Free or paid · open 24 hours or not · wheelchair access</li>
+      <li>A map link or a landmark</li>
+      <li>Anything that changed — closed, moved, now paid</li>
+    </ul>
+
+    <h2>What we check</h2>
+    <p>We review every report against the map and add it with a source and a date. We do not claim a facility is clean or safe — that is not recorded.</p>
+
+    <h2>Send a report</h2>
+    <form id="partner-form" class="lead-form" action="mailto:skmstudio.services@gmail.com" method="post" enctype="text/plain">
+      <label>City <input name="city" required placeholder="Delhi"></label>
+      <label>Area / landmark <input name="area" required placeholder="Connaught Place"></label>
+      <label>What is it <select name="kind"><option>Public toilet</option><option>Washroom</option><option>Sulabh</option><option>Mall</option><option>Petrol pump</option></select></label>
+      <label>Your email <input type="email" name="email" required placeholder="you@example.com"></label>
+      <label>Details <textarea name="details" rows="4" placeholder="Free, open 24h, wheelchair access…"></textarea></label>
+      <button type="submit" class="cta">Send report</button>
+      <p class="note">We use your email only to reply about this report. See the <a href="/privacy/">privacy page</a>.</p>
+    </form>
+  </section>
+
+  <script is:inline>
+    document.getElementById('partner-form').addEventListener('submit', function () {
+      if (window.skmTrack) window.skmTrack('form_submit', { form: 'partner' });
+    });
+  </script>
+</Base>
